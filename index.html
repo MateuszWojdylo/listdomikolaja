@@ -594,44 +594,6 @@
   </div>
 
   <!-- ========================================================================
-       PRZYCISKI STEROWANIA W PRAWYM GÓRNYM ROGU (ŚNIEG ❄️ + DŹWIĘK 🔔)
-       ======================================================================== -->
-  <div class="fixed top-4 right-3 sm:right-4 z-40 flex items-center gap-2">
-    <button
-      id="toggle-sound-btn"
-      type="button"
-      title="Włącz lub wyłącz subtelny świąteczny dźwięk dzwoneczków"
-      class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-forest-950/80 hover:bg-forest-900 border border-gold-500/45 text-parchment-100 text-xs font-medium shadow-lg backdrop-blur-md transition active:scale-95"
-    >
-      <span id="sound-icon" aria-hidden="true">🔔</span>
-      <span class="hidden sm:inline" id="sound-label">Dźwięk: Wł.</span>
-    </button>
-
-    <button
-      id="toggle-snow-btn"
-      type="button"
-      title="Włącz lub wyłącz padający śnieg"
-      class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-forest-950/80 hover:bg-forest-900 border border-gold-500/45 text-parchment-100 text-xs font-medium shadow-lg backdrop-blur-md transition active:scale-95"
-    >
-      <span id="snow-icon" aria-hidden="true">❄️</span>
-      <span class="hidden sm:inline" id="snow-label">Śnieg: Wł.</span>
-    </button>
-  </div>
-
-  <!-- ========================================================================
-       PODSUMOWANIE DLA MIKOŁAJA (PŁYWAJĄCY LICZNIK NA SANIACH W DOLNYM ROGU)
-       ======================================================================== -->
-  <div
-    id="floating-sleigh-pill"
-    class="hidden fixed bottom-4 left-4 z-40 items-center gap-2.5 px-4 py-2.5 rounded-full bg-forest-950/90 border border-gold-500/55 text-parchment-100 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md transition-all"
-    aria-live="polite"
-  >
-    <span class="text-base sm:text-lg" aria-hidden="true">🛷</span>
-    <span>Na saniach:</span>
-    <strong id="floating-sleigh-count" class="font-display text-gold-300 font-bold">0 / 7</strong>
-  </div>
-
-  <!-- ========================================================================
        POWIADOMIENIA TOAST (ZAMIAST ALERT())
        ======================================================================== -->
   <div
@@ -803,63 +765,44 @@
           <circle cx="138" cy="12" r="2" fill="currentColor" />
         </svg>
       </div>
+    </header>
 
-      <!-- Odliczanie na żywo do 24 grudnia 2026, godz. 18:00 -->
-      <div class="max-w-2xl mx-auto mb-8">
-        <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-300/90 mb-3 font-medium">
-          Do Wigilii Bożego Narodzenia (24 grudnia 2026, godz. 18:00):
-        </p>
-        <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4" aria-live="off">
-          <div class="rounded-2xl bg-forest-950/75 border border-gold-500/35 px-2 py-3 sm:py-4 shadow-lg backdrop-blur-sm">
-            <div id="cd-days" class="font-display font-bold text-2xl sm:text-4xl text-gold-300 tabular-nums">00</div>
-            <div id="cd-days-label" class="text-[10px] sm:text-xs uppercase tracking-widest text-parchment-200/70 mt-1">Dni</div>
-          </div>
-          <div class="rounded-2xl bg-forest-950/75 border border-gold-500/35 px-2 py-3 sm:py-4 shadow-lg backdrop-blur-sm">
-            <div id="cd-hours" class="font-display font-bold text-2xl sm:text-4xl text-gold-300 tabular-nums">00</div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-parchment-200/70 mt-1">Godzin</div>
-          </div>
-          <div class="rounded-2xl bg-forest-950/75 border border-gold-500/35 px-2 py-3 sm:py-4 shadow-lg backdrop-blur-sm">
-            <div id="cd-minutes" class="font-display font-bold text-2xl sm:text-4xl text-gold-300 tabular-nums">00</div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-parchment-200/70 mt-1">Minut</div>
-          </div>
-          <div class="rounded-2xl bg-forest-950/75 border border-gold-500/35 px-2 py-3 sm:py-4 shadow-lg backdrop-blur-sm">
-            <div id="cd-seconds" class="font-display font-bold text-2xl sm:text-4xl text-gold-300 tabular-nums">00</div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-parchment-200/70 mt-1">Sekund</div>
-          </div>
-        </div>
-        <div
-          id="countdown-finished"
-          class="hidden rounded-2xl bg-burgundy-800/40 border border-gold-500/55 px-6 py-4 font-display text-lg sm:text-xl text-gold-200 shadow-lg"
-        >
-          ✨ Pierwsza gwiazdka już świeci! Wesołych Świąt! ✨
-        </div>
-      </div>
-
-      <!-- Przyklejony pasek szybkiej nawigacji po sekcjach -->
+    <!-- Przyklejony pasek szybkiej nawigacji po sekcjach z dyskretnym licznikiem sań -->
+    <div class="sticky top-3 z-30 flex justify-center mb-10 sm:mb-12">
       <nav
         aria-label="Szybka nawigacja po sekcjach prezentów"
-        class="sticky top-12 z-30 inline-flex flex-wrap items-center justify-center gap-2 p-2 rounded-2xl sm:rounded-full bg-forest-950/85 border border-gold-500/40 shadow-2xl backdrop-blur-md"
+        class="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-2 rounded-2xl sm:rounded-full bg-forest-950/90 border border-gold-500/45 shadow-2xl backdrop-blur-md"
       >
         <a
           href="#moja-lista"
-          class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-parchment-100 hover:bg-burgundy-800/75 hover:text-gold-200 border border-transparent hover:border-gold-500/40 transition"
+          class="px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-parchment-100 hover:bg-burgundy-800/75 hover:text-gold-200 border border-transparent hover:border-gold-500/40 transition"
         >
           🎄 Moja lista
         </a>
         <a
           href="#lista-ani"
-          class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-parchment-100 hover:bg-burgundy-800/75 hover:text-gold-200 border border-transparent hover:border-gold-500/40 transition"
+          class="px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-parchment-100 hover:bg-burgundy-800/75 hover:text-gold-200 border border-transparent hover:border-gold-500/40 transition"
         >
           ✨ Lista Ani
         </a>
         <a
           href="#wspolne-prezenty"
-          class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-parchment-100 hover:bg-burgundy-800/75 hover:text-gold-200 border border-transparent hover:border-gold-500/40 transition"
+          class="px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-parchment-100 hover:bg-burgundy-800/75 hover:text-gold-200 border border-transparent hover:border-gold-500/40 transition"
         >
           🏡 Wspólne prezenty
         </a>
+        <span class="hidden sm:inline-block w-[1px] h-5 bg-gold-500/30 mx-1" aria-hidden="true"></span>
+        <span
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-burgundy-900/55 border border-gold-500/35 text-[11px] sm:text-xs font-medium text-parchment-100"
+          title="Liczba prezentów zarezerwowanych na sanie"
+          aria-live="polite"
+        >
+          <span aria-hidden="true">🛷</span>
+          <span class="hidden sm:inline text-parchment-200/80">Na saniach:</span>
+          <strong id="nav-sleigh-count" class="font-display text-gold-300 font-bold">0 / 7</strong>
+        </span>
       </nav>
-    </header>
+    </div>
 
     <!-- ----------------------------------------------------------------------
          PERGAMIN: NAGŁÓWEK I GŁÓWNY AKAPIT WSTĘPNY LISTU
@@ -1450,7 +1393,7 @@
               Wygeneruj gotowy plik HTML dla Taty
             </h4>
             <p class="text-sm text-parchment-200/80 leading-relaxed">
-              Kliknij przycisk poniżej, aby pobrać gotowy, kompletny plik <code class="text-gold-300">list-do-mikolaja-2026.html</code> ze wszystkimi zmianami zapisanymi bezpośrednio w <code class="text-gold-300">LETTER_CONFIG</code>. Taki plik wystarczy wysłać Tacie mailem, na Messengerze lub WhatsAppie!
+              Kliknij przycisk poniżej, aby pobrać gotowy, kompletny plik <code class="text-gold-300">index.html</code> ze wszystkimi zmianami zapisanymi bezpośrednio w <code class="text-gold-300">LETTER_CONFIG</code>. Taki plik jest od razu gotowy do wrzucenia na GitHub Pages lub wysłania Tacie!
             </p>
             <div class="flex flex-wrap gap-3 pt-2">
               <button
@@ -1509,21 +1452,20 @@
        ======================================================================== */
     /* __LETTER_CONFIG_START__ */
     const LETTER_CONFIG = {
-      configVersion: '2026-mateusz-v2',
+      configVersion: '2026-mateusz-v3',
       envelopeToMain: 'Do: Święty Mikołaj, Laponia (Biegun Północny)',
       envelopeToSub: 'Przesyłka Specjalna • Grudzień 2026',
-      targetChristmasEveISO: '2026-12-24T18:00:00',
       dateLabel: 'Grudzień 2026',
       greeting: 'Drogi Święty Mikołaju,',
       introParagraph:
-        'W tym roku wyjątkowo długo się zastanawiałem nad swoimi marzeniami prezentowymi. Ale myślę, że niestety jestem już w takim wieku, że moje „zabawki” robią się coraz poważniejsze, więc jak co roku chętnie przesyłam listę i również jak co roku informację, że nieważne co to będzie i tak będę przeszczęśliwy i super zadowolony z każdego prezentu. A i jeszcze doszły mnie słuchy, że interesuje się Pan marzeniami pewnej Ani, więc też je tutaj zamieszczę. Mam nadzieję, że się nie zgubią po drodze, ponieważ list jednak ma kawałek drogi do Laponii.',
+        'W tym roku wyjątkowo długo się zastanawiałem nad swoimi marzeniami prezentowymi. Ale myślę że niestety jestem już w takim wieku że moje "zabawki" robią się coraz poważniejsze, więc jak co roku chętnie przesyłam listę i również jak co roku informację że nie ważne co to będzie i tak będę przeszczęśliwy i super zadowolony z każdego prezentu. A i jeszcze doszły mnie słuchy że interesuje się Pan marzeniami pewnej Ani więc też je tutaj zamieszczę. Mam nadzieję że się nie zgubią po drodze ponieważ list jednak ma kawałek drogi do Laponii.',
       section1Intro: 'A więc zaczynając moją listę:',
       section1Outro:
-        'Na tym chyba skończę moje pomysły, ponieważ nie chcę wymyślać na siłę, a po to są marzenia, żeby do nich dążyć i taki mam plan.',
-      section2Intro: 'Wracając do listy Ani, tam też znajdzie się kilka pomysłów.',
-      section2LegoIntro: 'Ania również jest fanką Lego, więc tego też nie może zabraknąć, podam parę propozycji:',
+        'Na tym chyba skończę moje pomysły ponieważ nie chcę wymyślać na siłę a po to są marzenia żeby do nich dążyć i taki mam plan.',
+      section2Intro: 'Wracając do listy Ani tam też znajdzie się kilka pomysłów.',
+      section2LegoIntro: 'Ania również jest fanką Lego więc tego też nie może zabraknąć, podam parę propozycji.',
       section3Intro:
-        'Myślę, że mogę dodać jeszcze jedną listę takich wspólnych prezentów, bo planujemy za niedługo wspólnie się wprowadzić, więc tutaj każdy prezent się przyda i będzie cieszył nas razem przez długi czas.',
+        'Myślę że mogę dodać jeszcze jedną listę takich wspólnych prezentów, bo planujemy za niedługo wspólnie się wprowadzić więc tutaj każdy prezent się przyda i będzie cieszył nas razem przez długi czas.',
       signoff: 'Świątecznie pozdrawiam,',
       signature: 'Mateusz',
       nicenessPercent: 98.7,
@@ -1534,12 +1476,12 @@
           id: 'gift-desk',
           section: 'moja',
           iconType: 'desk',
-          title: 'Biurko z elektryczną regulacją SONGMICS',
+          title: 'Biurko SONGMICS z elektryczną regulacją wysokości',
           tag: '🖥️ Stanowisko',
           description:
             'Pierwszą propozycją jest biurko, ponieważ myślę, że za niedługo będę takie potrzebował.',
           elfNote: '',
-          linkLabel: 'Zobacz na Amazon.pl ↗',
+          linkLabel: 'Zobacz w Amazon.pl ↗',
           url: 'https://www.amazon.pl/SONGMICS-elektryczn%C4%85-4-stopniowa-rustykalny-LSD138K01/dp/B0CV4V22XL?pd_rd_w=lgGH7&content-id=amzn1.sym.54cc6482-df4b-4020-94b3-60b2aa4e193a&pf_rd_p=54cc6482-df4b-4020-94b3-60b2aa4e193a&pf_rd_r=N5YWT5J6Q2KN7NSW7V6S&pd_rd_wg=pbJN0&pd_rd_r=02bdaa0d-6020-4756-84f1-846a2a517509&pd_rd_i=B0DNSR9KNJ&ref_=oct_dx_dotd_B0DNSR9KNJ&th=1'
         },
         {
@@ -1549,7 +1491,7 @@
           title: 'Zestaw podzespołów komputerowych',
           tag: '⚙️ Upgrade PC',
           description:
-            'Drugą propozycją są podzespoły komputerowe. Obecny sprzęt jest już ze mną dłuugo i też trochę ze mną się najeździł. Więc od jakiegoś czasu śledzę jak najlepiej go ulepszyć i doszedłem do wniosku, że zamiast kupować nowy to dużo lepiej wychodzi wymiana części na nowe. Niestety moje podzespoły nie pozwalają już na pojedyncze wymiany podzespołów, więc stąd taki zestaw.',
+            'Drugą propozycją są podzespoły komputerowe. Obecny sprzęt jest już ze mną dłuugo, i też trochę ze mną się najeździł. Więc od jakiegoś czasu śledzę jak najlepiej go ulepszyć i doszedłem do wniosku że zamiast kupować nowy to dużo lepiej wychodzi wymiana części na nowe. Niestety moje podzespoły nie pozwalają już na pojedyncze wymiany podzespołów więc stąd taki zestaw.',
           elfNote: '',
           linkLabel: 'Zobacz koszyk w Media Expert ↗',
           url: 'https://www.mediaexpert.pl/carts/sharing/49fed636'
@@ -1558,10 +1500,10 @@
           id: 'gift-mask',
           section: 'ania-main',
           iconType: 'mask',
-          title: 'Maska LED do twarzy Beautifly AuraSkin Pro',
+          title: 'Maska LED do twarzy Beautifly AuraSkin Pro (szary)',
           tag: '💆‍♀️ Pielęgnacja',
           description:
-            'Możecie nie wiedzieć, ale Ania jest bardzo pozytywnie zakręcona jak chodzi o pielęgnację cery, więc wie o istnieniu takich gadżetów.',
+            'Możecie nie wiedzieć ale Ania jest bardzo pozytywnie zakręcona jak chodzi o pielęgnację cery więc wie o istnieniu takich gadżetów.',
           elfNote: '',
           linkLabel: 'Zobacz w Media Expert ↗',
           url: 'https://www.mediaexpert.pl/agd-male/zdrowie-i-uroda/maski-led/maska-led-do-twarzy-beautifly-auraskin-pro-szary'
@@ -1570,7 +1512,7 @@
           id: 'gift-lego-bouquet',
           section: 'ania-lego',
           iconType: 'bouquet',
-          title: 'LEGO Icons – Bukiet z polnych kwiatów (10313)',
+          title: 'LEGO Icons Bukiet z polnych kwiatów (10313)',
           tag: '💐 LEGO Botanical',
           description: '',
           elfNote: '',
@@ -1581,7 +1523,7 @@
           id: 'gift-lego-orchid',
           section: 'ania-lego',
           iconType: 'orchid',
-          title: 'LEGO Icons – Kwiaty Orchidea (10311)',
+          title: 'LEGO Icons Orchidea (10311)',
           tag: '🌸 LEGO Botanical',
           description: '',
           elfNote: '',
@@ -1592,7 +1534,7 @@
           id: 'gift-lego-bonsai',
           section: 'ania-lego',
           iconType: 'bonsai',
-          title: 'LEGO Creator – Drzewko Bonsai (10281)',
+          title: 'LEGO Creator Drzewko Bonsai (10281)',
           tag: '🌳 LEGO Botanical',
           description: '',
           elfNote: '',
@@ -1606,9 +1548,9 @@
           title: 'Odkurzacz pionowy Samsung Jet 75E Complete',
           tag: '✨ Do wspólnego mieszkania',
           description:
-            'Każdy wie, że porządek w mieszkaniu to podstawa, chociaż poprzedni najemcy chyba nie wychodzili z takiego założenia, ale my lubimy porządek, więc pierwszym prezentem na liście będzie odkurzacz.',
+            'Każdy wie że porządek w mieszkaniu to podstawa chociaż poprzedni najemcy chyba nie wychodzili z takiego założenia, ale my lubimy porządek więc pierwszym prezentem na liście będzie odkurzacz',
           elfNote:
-            '🧝 P.S. Pewne elfy podpowiadały, że jest dużo taniej z pewną specjalną zniżką 😉',
+            '🧝 ps. pewne elfy podpowiadały że jest dużo taniej z pewną specjalną zniżką',
           linkLabel: 'Zobacz w Media Expert ↗',
           url: 'https://www.mediaexpert.pl/agd-male/sprzatanie/odkurzacze-pionowe/odkurzacz-samsung-jet-75e-complete-vs20b75acr5-ge'
         }
@@ -1669,8 +1611,6 @@
 
     let appState = cloneDeep(LETTER_CONFIG);
     let reservedIds = new Set();
-    let snowEnabled = true;
-    let soundEnabled = true;
     let envelopeOpened = false;
     let certificateAnimated = false;
 
@@ -1728,40 +1668,6 @@
       try {
         localStorage.setItem(STORAGE_KEY_RESERVED, JSON.stringify(Array.from(reservedIds)));
       } catch (e) {}
-    }
-
-    /* ========================================================================
-       SUBTELNY DŹWIĘK ŚWIĄTECZNYCH DZWONECZKÓW (WEB AUDIO API)
-       ======================================================================== */
-    let audioCtx = null;
-
-    function playFestiveBells(type = 'open') {
-      if (!soundEnabled) return;
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        const freqs = type === 'open' ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 880.0, 1174.66];
-
-        freqs.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.085);
-
-          gain.gain.setValueAtTime(0.0001, now + idx * 0.085);
-          gain.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.085 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.085 + 0.85);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + idx * 0.085);
-          osc.stop(now + idx * 0.085 + 0.9);
-        });
-      } catch (err) {}
     }
 
     /* ========================================================================
@@ -1893,26 +1799,25 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
 
+      // Delikatny, płynnie opadający śnieg działający stale w tle
       snowCtx.clearRect(0, 0, w, h);
-      if (snowEnabled) {
-        for (let i = 0; i < snowflakes.length; i++) {
-          const f = snowflakes[i];
-          f.y += f.speedY;
-          f.phase += 0.012;
-          f.x += Math.sin(f.phase) * f.driftAmp;
+      for (let i = 0; i < snowflakes.length; i++) {
+        const f = snowflakes[i];
+        f.y += f.speedY;
+        f.phase += 0.012;
+        f.x += Math.sin(f.phase) * f.driftAmp;
 
-          if (f.y > h + 6) {
-            f.y = -6;
-            f.x = Math.random() * w;
-          }
-          if (f.x > w + 6) f.x = -6;
-          if (f.x < -6) f.x = w + 6;
-
-          snowCtx.beginPath();
-          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          snowCtx.fillStyle = `rgba(255, 252, 242, ${f.opacity})`;
-          snowCtx.fill();
+        if (f.y > h + 6) {
+          f.y = -6;
+          f.x = Math.random() * w;
         }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 252, 242, ${f.opacity})`;
+        snowCtx.fill();
       }
 
       if (confettiParticles.length > 0) {
@@ -1948,37 +1853,6 @@
       }
 
       requestAnimationFrame(animationLoop);
-    }
-
-    /* ========================================================================
-       ODLICZANIE NA ŻYWO DO WIGILII 2026 (24 GRUDNIA 2026, GODZ. 18:00)
-       ======================================================================== */
-    function updateCountdown() {
-      const targetTime = new Date(appState.targetChristmasEveISO || '2026-12-24T18:00:00').getTime();
-      const diff = targetTime - Date.now();
-
-      const gridEl = document.getElementById('countdown-grid');
-      const finishedEl = document.getElementById('countdown-finished');
-
-      if (diff <= 0) {
-        gridEl.classList.add('hidden');
-        finishedEl.classList.remove('hidden');
-        return;
-      }
-
-      gridEl.classList.remove('hidden');
-      finishedEl.classList.add('hidden');
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-      document.getElementById('cd-days-label').textContent = days === 1 ? 'Dzień' : 'Dni';
-      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
     }
 
     /* ========================================================================
@@ -2115,7 +1989,6 @@
         reservedIds.add(giftId);
         persistReservedState();
         renderAllGifts();
-        playFestiveBells('reserve');
 
         const rect = event.currentTarget.getBoundingClientRect();
         launchFestiveConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
@@ -2184,7 +2057,7 @@
       // Aktualizacja liczników dla Mikołaja
       const total = gifts.length;
       const count = gifts.filter((g) => reservedIds.has(g.id)).length;
-      document.getElementById('floating-sleigh-count').textContent = `${count} / ${total}`;
+      document.getElementById('nav-sleigh-count').textContent = `${count} / ${total}`;
       document.getElementById('summary-sleigh-count').textContent = `${count} z ${total} na saniach`;
     }
 
@@ -2200,11 +2073,9 @@
       const hintEl = document.getElementById('envelope-hint');
       const introEl = document.getElementById('envelope-intro');
       const mainEl = document.getElementById('main-content');
-      const sleighPill = document.getElementById('floating-sleigh-pill');
 
       const rect = sealBtn.getBoundingClientRect();
       launchFestiveConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 95);
-      playFestiveBells('open');
 
       sealBtn.classList.add('seal-broken');
       hintEl.classList.add('opacity-0', 'pointer-events-none');
@@ -2219,8 +2090,6 @@
           introEl.classList.add('hidden');
           mainEl.classList.remove('hidden');
           mainEl.classList.add('fade-up-in');
-          sleighPill.classList.remove('hidden');
-          sleighPill.classList.add('inline-flex');
           window.scrollTo({ top: 0, behavior: 'instant' });
           setupCertificateObserver();
         }, 550);
@@ -2236,13 +2105,10 @@
       const hintEl = document.getElementById('envelope-hint');
       const introEl = document.getElementById('envelope-intro');
       const mainEl = document.getElementById('main-content');
-      const sleighPill = document.getElementById('floating-sleigh-pill');
       const barFill = document.getElementById('niceness-bar-fill');
 
       mainEl.classList.add('hidden');
       mainEl.classList.remove('fade-up-in');
-      sleighPill.classList.add('hidden');
-      sleighPill.classList.remove('inline-flex');
       if (barFill) barFill.style.width = '0%';
 
       wrapper.classList.remove('is-open');
@@ -2466,7 +2332,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'list-do-mikolaja-2026.html';
+        a.download = 'index.html';
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -2509,9 +2375,6 @@
       resizeCanvases();
       animationLoop();
 
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
       let resizeTimer;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
@@ -2525,19 +2388,6 @@
       document.getElementById('wax-seal-btn').addEventListener('click', openEnvelopeSequence);
       document.getElementById('hint-open-btn').addEventListener('click', openEnvelopeSequence);
       document.getElementById('replay-envelope-btn').addEventListener('click', replayEnvelopeIntro);
-
-      // Przełączniki atmosfery (Śnieg + Dźwięk)
-      document.getElementById('toggle-snow-btn').addEventListener('click', () => {
-        snowEnabled = !snowEnabled;
-        document.getElementById('snow-label').textContent = snowEnabled ? 'Śnieg: Wł.' : 'Śnieg: Wył.';
-        document.getElementById('snow-icon').textContent = snowEnabled ? '❄️' : '🌙';
-      });
-
-      document.getElementById('toggle-sound-btn').addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        document.getElementById('sound-label').textContent = soundEnabled ? 'Dźwięk: Wł.' : 'Dźwięk: Wył.';
-        document.getElementById('sound-icon').textContent = soundEnabled ? '🔔' : '🔕';
-      });
 
       // Dyskretny Tryb Elfa
       document.getElementById('open-elf-mode-btn').addEventListener('click', openElfModal);
